@@ -1,0 +1,24 @@
+{
+  "name": "ceiling",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "build": "yarn --cwd frontend build && wails build",
+    "dev": "wails dev -debounce 1000",
+    "lint": "yarn --cwd frontend lint && golangci-lint run ./...",
+    "lint:go": "golangci-lint run ./...",
+    "lint:tsx": "yarn --cwd frontend lint",
+    "start": "yarn dev",
+    "test": "yarn test:go && yarn test:tsx",
+    "test:go": "go test ./...",
+    "test:tsx": "yarn --cwd frontend test",
+    "type-check": "yarn --cwd frontend type-check"
+  },
+  "dependencies": {
+    "@mantine/core": "^8.3.15",
+    "@mantine/hooks": "^8.3.15"
+  }
+}
